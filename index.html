@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Message to QR Code</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 12px;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 90px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #qr-box {
+      margin-top: 20px;
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    #qr-box img {
+      display: block;
+      width: 220px;
+      height: 220px;
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Message to QR Code</h1>
+    <textarea id="msg" placeholder="Type your message...">HI How are you</textarea>
+    <button id="gen-btn" type="button">Generate QR Code</button>
+    <div id="qr-box">
+      <img id="qr-img" alt="QR Code" />
+    </div>
+    <p class="hint">Scan with your phone camera to view the message.</p>
+  </div>
+
+  <script>
+    const msgInput = document.getElementById("msg");
+    const qrImg = document.getElementById("qr-img");
+    const genBtn = document.getElementById("gen-btn");
+
+    function updateQR() {
+      const text = msgInput.value.trim() || "HI How are you";
+      const encoded = encodeURIComponent(text);
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encoded;
+    }
+
+    genBtn.addEventListener("click", updateQR);
+    msgInput.addEventListener("input", updateQR);
+    updateQR();
+  </script>
+</body>
+</html>
